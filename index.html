@@ -68,7 +68,7 @@ nav svg{width:24px;height:24px;fill:currentColor}
 .np small{color:var(--mute);font-size:.78rem}
 .np b{display:block;font-size:1.1rem;line-height:1.25;overflow-wrap:anywhere}
 .np span{color:var(--gold);font-size:.95rem}
-#v-listen{position:relative;min-height:100%;justify-content:center;padding-top:96px}
+#v-listen{position:relative;min-height:100%;justify-content:center;padding-top:96px;padding-bottom:116px}
 .skyzone{position:absolute;top:0;left:0;right:0;height:170px;z-index:0;pointer-events:none}
 .orb{position:absolute;z-index:0;width:clamp(64px,22vw,88px);aspect-ratio:1;border-radius:50%;background:var(--glow);box-shadow:0 0 40px 14px var(--glow),0 0 100px 36px color-mix(in srgb,var(--glow) 40%,transparent);transform:translate(-50%,50%);transition:left 1.4s ease,bottom 1.4s ease}
 .hero2{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px;color:var(--hero-ink);text-align:center}
@@ -81,6 +81,27 @@ nav svg{width:24px;height:24px;fill:currentColor}
 .tagline{margin:0;font-size:1rem;opacity:.9}
 .clk{margin:0;font-size:.85rem;opacity:.7;font-variant-numeric:tabular-nums}
 #v-listen .status{position:relative;z-index:1}
+.dancers{position:absolute;left:0;right:0;bottom:0;height:104px;display:flex;justify-content:center;align-items:flex-end;gap:clamp(16px,7vw,38px);z-index:1;pointer-events:none;color:var(--hero-ink)}
+.dn{height:86px;width:auto;overflow:visible;--t:.9s}
+.dn:nth-child(2){height:98px;--t:.7s}
+.dn:nth-child(3){--t:1.1s}
+.dn line{stroke:currentColor;stroke-width:7;stroke-linecap:round}
+.dn .arl line,.dn .arr line{stroke-width:5.5}
+.dn .bd{transform-origin:30px 58px}
+.dn .lgl,.dn .lgr{transform-origin:30px 58px}
+.dn .arl,.dn .arr{transform-origin:30px 30px}
+.live .dn .bd{animation:sway var(--t) ease-in-out infinite alternate}
+.live .dn .lgl{animation:kickL var(--t) ease-in-out infinite alternate}
+.live .dn .lgr{animation:kickR var(--t) ease-in-out infinite alternate;animation-delay:calc(var(--t) * -1)}
+.live .dn .arl{animation:armL var(--t) ease-in-out infinite alternate}
+.live .dn .arr{animation:armR var(--t) ease-in-out infinite alternate}
+.live .dn:nth-child(2) .arr{animation-delay:calc(var(--t) * -1)}
+.live .dn:nth-child(3) .bd{animation-delay:calc(var(--t) * -.5)}
+@keyframes sway{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-7px) rotate(6deg)}}
+@keyframes kickL{from{transform:rotate(0)}to{transform:rotate(26deg)}}
+@keyframes kickR{from{transform:rotate(0)}to{transform:rotate(-26deg)}}
+@keyframes armL{from{transform:rotate(8deg)}to{transform:rotate(155deg)}}
+@keyframes armR{from{transform:rotate(-8deg)}to{transform:rotate(-155deg)}}
 .hint,.status{color:var(--hero-ink)}
 .vol{width:100%;display:flex;gap:12px;align-items:center;color:var(--mute);font-size:.9rem}
 input[type=range]{flex:1;accent-color:var(--gold)}
@@ -121,7 +142,7 @@ input[type=search]{width:100%;margin-top:10px;padding:11px 12px;border-radius:10
 @media(max-height:740px){.hero{display:none}}
 .hide{display:none!important}
 @media(max-height:680px){.hero{display:none}h1{font-size:1.7rem}#play{width:min(36vw,140px)}.view{gap:10px}}
-@media(prefers-reduced-motion:reduce){.live #play,.live .eq b{animation:none}.live .eq b{height:12px}.needle{transition:none}.orb{transition:none}.live .pill2 .dot{animation:none}}
+@media(prefers-reduced-motion:reduce){.live #play,.live .eq b{animation:none}.live .eq b{height:12px}.needle{transition:none}.orb{transition:none}.live .pill2 .dot{animation:none}.live .dn *{animation:none!important}}
 </style>
 </head>
 <body data-p="night" class="t-listen">
@@ -142,6 +163,7 @@ input[type=search]{width:100%;margin-top:10px;padding:11px 12px;border-radius:10
       <p class="clk"><span id="ctime">--:--</span> &middot; <span id="cdate"></span></p>
     </div>
     <div class="status" id="status" role="status"></div>
+    <div class="dancers" id="dancers" aria-hidden="true"></div>
   </section>
 
   <section class="view" id="v-request">
@@ -260,6 +282,12 @@ function tick(){
 }
 tick(); setInterval(tick, 15000);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) tick(); });
+
+/* Dancing figures: they dance only while the radio is playing */
+(function(){
+  const fig = '<svg class="dn" viewBox="0 0 60 100"><g class="bd"><g class="lgl"><line x1="30" y1="58" x2="22" y2="92"/></g><g class="lgr"><line x1="30" y1="58" x2="38" y2="92"/></g><line x1="30" y1="26" x2="30" y2="58"/><g class="arl"><line x1="30" y1="30" x2="15" y2="54"/></g><g class="arr"><line x1="30" y1="30" x2="45" y2="54"/></g><circle cx="30" cy="14" r="9" fill="currentColor"/></g></svg>';
+  $("dancers").innerHTML = fig + fig + fig;
+})();
 
 /* Render current state. Only the show name is displayed; song titles are never shown. */
 function render(){
