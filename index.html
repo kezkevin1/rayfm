@@ -10,20 +10,15 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Ray FM">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
-:root{--top:#0d0b2b;--bottom:#2a2060;--glow:#e8e4ff;--hero-ink:#fff7e8;--btn-icon:#0d0b2b;--plum:#06205e;--plum2:#0a3bb8;--coral:#2f9bff;--gold:#9fd8ff;--teal:#19e0c8;--ivory:#ffffff;--mute:#b5cdf5;--line:#2f5fc4}
+:root{--plum:#06205e;--plum2:#0a3bb8;--coral:#2f9bff;--gold:#9fd8ff;--teal:#19e0c8;--ivory:#ffffff;--mute:#b5cdf5;--line:#2f5fc4}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{color:var(--ivory);font-family:"Trebuchet MS","Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,var(--top),var(--bottom)) fixed}
-body[data-p=dawn]{--top:#2b3a7a;--bottom:#f6a15a;--glow:#ffd27a;--hero-ink:#fff7e8;--btn-icon:#2b3a7a}
-body[data-p=day]{--top:#1f6fd1;--bottom:#7cc4ee;--glow:#fff2a8;--hero-ink:#0e2238;--btn-icon:#3d8be8}
-body[data-p=dusk]{--top:#3a1d5c;--bottom:#e8603c;--glow:#ffb26b;--hero-ink:#fff7e8;--btn-icon:#3a1d5c}
-body[data-p=night]{--top:#0d0b2b;--bottom:#2a2060;--glow:#e8e4ff;--hero-ink:#fff7e8;--btn-icon:#0d0b2b}
-body.t-listen header{display:none}
+body{color:var(--ivory);font-family:"Trebuchet MS","Segoe UI",Roboto,sans-serif;
+background:radial-gradient(70vmax 40vmax at 50% 108%,rgba(47,155,255,.5),transparent 70%),
+radial-gradient(50vmax 30vmax at 50% 100%,rgba(159,216,255,.3),transparent 70%),linear-gradient(180deg,var(--plum),var(--plum2)) fixed}
 .app{height:100vh;height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
 header{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 6px}
 h1{margin:0;font-family:"Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-size:1.8rem;font-weight:900;letter-spacing:-.02em;text-shadow:2px 2px 0 var(--coral);line-height:1}
@@ -55,54 +50,21 @@ nav svg{width:24px;height:24px;fill:currentColor}
 .live .eq b:nth-child(2){animation-delay:-.7s}.live .eq b:nth-child(3){animation-delay:-.4s}.live .eq b:nth-child(4){animation-delay:-.9s}.live .eq b:nth-child(5){animation-delay:-.2s}
 @keyframes eq{0%,100%{height:4px}50%{height:16px}}
 
-#play{position:relative;width:92px;height:92px;border-radius:50%;border:0;cursor:pointer;padding:0;margin:6px 0;background:var(--hero-ink);transition:transform .15s}
+#play{position:relative;width:min(46vw,190px);aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;padding:0;margin:6px 0;
+background:radial-gradient(circle,rgba(6,32,94,.55) 1.6px,transparent 2.2px) 0 0/13px 13px,radial-gradient(circle at 35% 30%,#ffffff,#cfe9ff 55%,#5aa9f5);
+box-shadow:0 0 0 8px rgba(159,216,255,.16),0 0 0 18px rgba(159,216,255,.07),0 14px 30px #0007;transition:transform .15s}
 #play:active{transform:scale(.96)}
 #play:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:4px}
-#play .core{position:absolute;inset:0;display:grid;place-items:center}
-#play svg{width:40%;height:40%;fill:var(--btn-icon)}
-.live #play{animation:ring 2.2s ease-out infinite}
-@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--hero-ink) 45%,transparent)}100%{box-shadow:0 0 0 34px transparent}}
+#play .core{position:absolute;inset:30%;border-radius:50%;background:var(--plum);display:grid;place-items:center;box-shadow:0 0 0 4px var(--coral)}
+#play svg{width:50%;height:50%;fill:var(--ivory)}
+.live #play{animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{box-shadow:0 0 0 12px rgba(159,216,255,.22),0 0 0 28px rgba(159,216,255,.07),0 14px 30px #0007}}
 
 .np{display:flex;gap:12px;align-items:center;text-align:left}
 .art{width:56px;height:56px;border-radius:10px;object-fit:cover;background:linear-gradient(135deg,var(--coral),var(--gold));flex:none}
 .np small{color:var(--mute);font-size:.78rem}
 .np b{display:block;font-size:1.1rem;line-height:1.25;overflow-wrap:anywhere}
 .np span{color:var(--gold);font-size:.95rem}
-#v-listen{position:relative;min-height:100%;justify-content:center;padding-top:96px;padding-bottom:116px}
-.skyzone{position:absolute;top:0;left:0;right:0;height:170px;z-index:0;pointer-events:none}
-.orb{position:absolute;z-index:0;width:clamp(64px,22vw,88px);aspect-ratio:1;border-radius:50%;background:var(--glow);box-shadow:0 0 40px 14px var(--glow),0 0 100px 36px color-mix(in srgb,var(--glow) 40%,transparent);transform:translate(-50%,50%);transition:left 1.4s ease,bottom 1.4s ease}
-.hero2{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:16px;color:var(--hero-ink);text-align:center}
-.greet{margin:0;font-size:clamp(1rem,4vw,1.2rem)}
-.wordmark{margin:0;font-family:"Bricolage Grotesque","Arial Rounded MT Bold","Trebuchet MS",sans-serif;font-weight:800;font-size:clamp(4.2rem,24vw,7.2rem);line-height:.9;letter-spacing:-.04em}
-.pill2{display:flex;align-items:center;gap:.6rem;border:2px solid currentColor;border-radius:999px;padding:.45rem 1.1rem;font-family:"Bricolage Grotesque","Trebuchet MS",sans-serif;font-weight:600;font-size:1.15rem}
-.pill2 .dot{width:.55rem;height:.55rem;border-radius:50%;background:currentColor;flex:none}
-.live .pill2 .dot{animation:blink 1.4s infinite}
-@keyframes blink{50%{opacity:.25}}
-.tagline{margin:0;font-size:1rem;opacity:.9}
-.clk{margin:0;font-size:.85rem;opacity:.7;font-variant-numeric:tabular-nums}
-#v-listen .status{position:relative;z-index:1}
-.dancers{position:absolute;left:0;right:0;bottom:0;height:104px;display:flex;justify-content:center;align-items:flex-end;gap:clamp(16px,7vw,38px);z-index:1;pointer-events:none;color:var(--hero-ink)}
-.dn{height:86px;width:auto;overflow:visible;--t:.9s}
-.dn:nth-child(2){height:98px;--t:.7s}
-.dn:nth-child(3){--t:1.1s}
-.dn line{stroke:currentColor;stroke-width:7;stroke-linecap:round}
-.dn .arl line,.dn .arr line{stroke-width:5.5}
-.dn .bd{transform-origin:30px 58px}
-.dn .lgl,.dn .lgr{transform-origin:30px 58px}
-.dn .arl,.dn .arr{transform-origin:30px 30px}
-.live .dn .bd{animation:sway var(--t) ease-in-out infinite alternate}
-.live .dn .lgl{animation:kickL var(--t) ease-in-out infinite alternate}
-.live .dn .lgr{animation:kickR var(--t) ease-in-out infinite alternate;animation-delay:calc(var(--t) * -1)}
-.live .dn .arl{animation:armL var(--t) ease-in-out infinite alternate}
-.live .dn .arr{animation:armR var(--t) ease-in-out infinite alternate}
-.live .dn:nth-child(2) .arr{animation-delay:calc(var(--t) * -1)}
-.live .dn:nth-child(3) .bd{animation-delay:calc(var(--t) * -.5)}
-@keyframes sway{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(-7px) rotate(6deg)}}
-@keyframes kickL{from{transform:rotate(0)}to{transform:rotate(26deg)}}
-@keyframes kickR{from{transform:rotate(0)}to{transform:rotate(-26deg)}}
-@keyframes armL{from{transform:rotate(8deg)}to{transform:rotate(155deg)}}
-@keyframes armR{from{transform:rotate(-8deg)}to{transform:rotate(-155deg)}}
-.hint,.status{color:var(--hero-ink)}
 .vol{width:100%;display:flex;gap:12px;align-items:center;color:var(--mute);font-size:.9rem}
 input[type=range]{flex:1;accent-color:var(--gold)}
 .status{min-height:1.1rem;font-size:.88rem;color:var(--mute);text-align:center}
@@ -142,10 +104,10 @@ input[type=search]{width:100%;margin-top:10px;padding:11px 12px;border-radius:10
 @media(max-height:740px){.hero{display:none}}
 .hide{display:none!important}
 @media(max-height:680px){.hero{display:none}h1{font-size:1.7rem}#play{width:min(36vw,140px)}.view{gap:10px}}
-@media(prefers-reduced-motion:reduce){.live #play,.live .eq b{animation:none}.live .eq b{height:12px}.needle{transition:none}.orb{transition:none}.live .pill2 .dot{animation:none}.live .dn *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.live #play,.live .eq b{animation:none}.live .eq b{height:12px}.needle{transition:none}}
 </style>
 </head>
-<body data-p="night" class="t-listen">
+<body>
 <div class="app">
 <header>
   <div class="brand"><img class="mark" src="icon-192.png" alt="" width="44" height="44"><div><h1>Ray FM</h1><p class="tag" id="tag"></p></div></div>
@@ -153,44 +115,27 @@ input[type=search]{width:100%;margin-top:10px;padding:11px 12px;border-radius:10
 
 <div class="views">
   <section class="view on" id="v-listen">
-    <div class="skyzone" aria-hidden="true"><i class="orb" id="orb"></i></div>
-    <div class="hero2" aria-live="polite">
-      <p class="greet" id="greet"></p>
-      <h2 class="wordmark">rayfm</h2>
-      <div class="pill2"><span class="dot"></span><span id="title">Ray FM</span></div>
-      <button id="play" aria-label="Play Ray FM"><span class="core"><svg viewBox="0 0 24 24" id="ico"><path d="M8 5v14l11-7z"/></svg></span></button>
-      <p class="tagline" id="artist"></p>
-      <p class="clk"><span id="ctime">--:--</span> &middot; <span id="cdate"></span></p>
+    <img class="hero" src="banner.jpg" alt="Ray FM: Tune In. Feel Good. Listen Live" width="1400" height="521">
+    <div class="clock"><div><div class="t" id="ctime">--:--</div><div class="d" id="cdate"></div></div><div class="r"><b id="chello"></b><span id="cshow"></span></div></div>
+    <button id="play" aria-label="Play Ray FM"><span class="core"><svg viewBox="0 0 24 24" id="ico"><path d="M8 5v14l11-7z"/></svg></span></button>
+    <div class="card np" aria-live="polite">
+      <img class="art" id="art" src="default-art.jpg" alt="" width="56" height="56">
+      <div style="min-width:0"><small id="label">On air now</small><b id="title">Loading…</b><span id="artist"></span></div>
+      <span class="eq" aria-hidden="true" style="margin-left:auto"><b></b><b></b><b></b><b></b><b></b></span>
     </div>
     <div class="status" id="status" role="status"></div>
-    <div class="dancers" id="dancers" aria-hidden="true"></div>
-  </section>
-
-  <section class="view" id="v-request">
-    <div class="card" id="rcard1"><h2>Request a song</h2><p>Pick a song and we'll play it soon.</p>
-      <input id="q" type="search" placeholder="Search songs or artists" aria-label="Search songs"></div>
-    <div class="card" id="rcard2" style="padding-top:4px;padding-bottom:4px"><div id="songs"><p style="padding:10px 0">Loading songs…</p></div></div>
-    <div class="card hide" id="rbox"><h2>Song not in the list?</h2><p>Tell us what you want to hear and we'll try to play it.</p>
-      <input id="rt" type="text" maxlength="100" placeholder="Song title" aria-label="Song title">
-      <input id="ra" type="text" maxlength="100" placeholder="Artist" aria-label="Artist">
-      <input id="rn" type="text" maxlength="60" placeholder="Your name (optional)" aria-label="Your name">
-      <textarea id="rm" maxlength="300" rows="2" placeholder="Shout-out or message (optional)" aria-label="Message"></textarea>
-      <input id="rh" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <button class="act" id="rsend" style="margin-top:12px">Send request</button></div>
-    <a class="act line hide" id="req2" target="_blank" rel="noopener">Can't find it? Ask us on WhatsApp</a>
   </section>
 
   <section class="view" id="v-more">
     <button class="act" id="share">Share Ray FM with friends</button>
-    <a class="act alt hide" id="req" target="_blank" rel="noopener">Request a song</a>
     <a class="act line hide" id="artist-cta" target="_blank" rel="noopener">I'm an artist: play my music</a>
-    <div class="card"><h2>Volume</h2><input id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" style="width:100%;margin-top:8px"></div>
+    <div class="card" id="volcard"><h2>Volume</h2><input id="vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume" style="width:100%;margin-top:8px"></div>
     <div class="card"><h2>Sleep timer</h2>
       <select id="sleep" aria-label="Sleep timer"><option value="0">Off</option><option value="15">Stop in 15 minutes</option><option value="30">Stop in 30 minutes</option><option value="60">Stop in 1 hour</option><option value="120">Stop in 2 hours</option></select>
       <p id="sleepnote" style="margin-top:8px"></p></div>
     <label class="card" style="display:flex;gap:12px;align-items:center;cursor:pointer"><input type="checkbox" id="wel" checked style="width:20px;height:20px;accent-color:var(--gold)"><span>Play the Ray FM welcome sound when I start listening</span></label>
     <div class="card hide" id="socialcard"><h2>Follow us</h2><div class="socials" id="socials"></div></div>
-    <div class="card"><img class="logo" src="logo.png" alt="Ray FM logo"><h2>About Ray FM</h2><p id="about"></p></div>
+    <div class="card"><img class="logo" src="logo.webp" alt="Ray FM logo"><h2>About Ray FM</h2><p id="about"></p></div>
     <p class="hint" id="data"></p>
     <button class="act line hide" id="install">Install Ray FM on this phone</button>
     <p class="hint hide" id="ios">On iPhone: tap Share, then Add to Home Screen.</p>
@@ -200,7 +145,6 @@ input[type=search]{width:100%;margin-top:10px;padding:11px 12px;border-radius:10
 <div class="toast" id="toast" role="status"></div>
 <nav role="tablist">
   <button role="tab" aria-selected="true" data-v="listen"><svg viewBox="0 0 24 24"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>Listen</button>
-  <button role="tab" aria-selected="false" data-v="request"><svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>Request</button>
   <button role="tab" aria-selected="false" data-v="more"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg>More</button>
 </nav>
 </div>
@@ -210,16 +154,10 @@ input[type=search]{width:100%;margin-top:10px;padding:11px 12px;border-radius:10
 const BASE = "https://prince.tail2e7667.ts.net";   // your Funnel address
 const STATION = "ray_fm";
 const TAGLINE = "Tune In. Feel Good.";
+// Shown in place of song titles. They rotate every 25 seconds. Edit freely.
+const ROTATING_LINES = ["Tune in. Feel good.","Good music, good company.","Your soundtrack, all day.","Turn it up, Uganda.","Music for the moment.","Ray FM, always on."];
 const TIMEZONE = "Africa/Kampala";     // the clock always shows this time zone
 const TIMEZONE_LABEL = "Uganda time";
-// Greeting shown on the Listen screen by hour (24-hour clock). Edit the text freely.
-const GREETINGS = [
-  {from:5,  to:12, text:"Good morning, Kampala"},
-  {from:12, to:17, text:"Good afternoon, Kampala"},
-  {from:17, to:21, text:"Good evening, Kampala"},
-  {from:21, to:5,  text:"Late night breeze"}
-];
-const SHOW_SONG_LIST = true;   // true = listeners can browse and request songs from your library. false = hides all song titles; requests go by WhatsApp/form only.
 // Names shown on the clock by hour (24-hour clock). These are display labels only.
 const SHOWS = [
   {from:5,  to:10, name:"Ray FM Morning",    hello:"Good morning"},
@@ -229,19 +167,19 @@ const SHOWS = [
 ];
 const DEFAULT_ART = "default-art.jpg";   // shown when a song has no cover art
 const WELCOME_SOUND = "welcome.mp3";   // jingle played when someone first presses play (replace this file with your own recording if you like)
-const WELCOME_VOICE = true;            // speaks "Welcome to Ray FM" over the jingle. Set to false if your own welcome.mp3 already has a voice.
-const REQUEST_KEY = "";   // free access key from web3forms.com (see instructions). Requests typed in the app are emailed to you. Leave "" to hide the form.
-const WHATSAPP = "256783616934";   // your number, digits only with country code, e.g. "2567XXXXXXXX". Leave "" to hide the buttons.
+const WELCOME_VOICE = true;            // browser voice says "Welcome to Ray FM" over the jingle (skipped on iPhone, where it is unreliable). Set to false once your welcome.mp3 has a voice.
+const WHATSAPP = "256783616934";   // your number, digits only with country code. Used only for the "I'm an artist" button. Leave "" to hide it.
+const BITRATE_KBPS = 128;   // match your stream bitrate in AzuraCast. Used only for the "data per hour" note. Set 0 to hide it.
 const SOCIALS = { Instagram:"", Facebook:"", TikTok:"", YouTube:"" };   // paste full links; empty ones are hidden
-const ABOUT = "Music, news, talk and entertainment, with local songs from local artists, played with their permission. Listen free, share with friends, and send us your requests.";
+const ABOUT = "Music, news, talk and entertainment, with local songs from local artists, played with their permission. Listen free and share with friends.";
 /* ============================== */
 
 const STREAM = BASE + "/listen/" + STATION + "/radio.mp3";
-const API = BASE + "/api/nowplaying/" + STATION;
 const $ = id => document.getElementById(id);
 const PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
-let audio = null, wantPlay = false, retries = 0, sleepT = null, rt = null, phase = "stream", welcomed = false;
-const st = { show:"", online:true, playing:false };
+let audio = null, jingle = null, wantPlay = false, retries = 0, sleepT = null, rt = null, welcomed = false, lineIdx = 0, curShow = SHOWS[0];
+const isiOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const st = { song:null, online:true, playing:false };
 
 $("tag").textContent = TAGLINE; $("about").textContent = ABOUT;
 
@@ -249,9 +187,7 @@ $("tag").textContent = TAGLINE; $("about").textContent = ABOUT;
 /* WhatsApp buttons, socials */
 const wa = m => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(m);
 if(WHATSAPP){
-  $("req").classList.remove("hide"); $("artist-cta").classList.remove("hide");
-  $("req").href = wa("Hi Ray FM! Please play: ");
-  $("req2").classList.remove("hide"); $("req2").href = wa("Hi Ray FM! Please play: ");
+  $("artist-cta").classList.remove("hide");
   $("artist-cta").href = wa("Hi Ray FM, I'm an artist and I'd like my music played on the station. My name, song and a link: ");
 }
 const soc = Object.entries(SOCIALS).filter(e => e[1]);
@@ -259,95 +195,105 @@ if(soc.length){ $("socialcard").classList.remove("hide");
   soc.forEach(([n,u]) => { const a=document.createElement("a"); a.href=u; a.textContent=n; a.target="_blank"; a.rel="noopener"; $("socials").appendChild(a); }); }
 
 /* Clock and show name */
-function paintSky(hf){
-  const per = hf < 5 ? "night" : hf < 8 ? "dawn" : hf < 16.5 ? "day" : hf < 19.5 ? "dusk" : "night";
-  document.body.dataset.p = per;
-  const p = (hf >= 6 && hf < 19) ? (hf - 6) / 13 : ((hf >= 19 ? hf - 19 : hf + 5) / 11);
-  $("orb").style.left = (10 + p * 80) + "%";
-  $("orb").style.bottom = (10 + Math.sin(Math.PI * p) * 70) + "%";
-}
 function tick(){
-  const now = new Date(); let time, h, mi;
+  const now = new Date(); let time, date, h;
   try{
     time = now.toLocaleTimeString("en-US", {timeZone:TIMEZONE, hour:"numeric", minute:"2-digit"});
-    const f = new Intl.DateTimeFormat("en-GB", {timeZone:TIMEZONE, hour:"numeric", minute:"numeric", hourCycle:"h23"}).formatToParts(now);
-    h = +f.find(x => x.type === "hour").value; mi = +f.find(x => x.type === "minute").value;
+    date = now.toLocaleDateString("en-GB", {timeZone:TIMEZONE, weekday:"long", day:"numeric", month:"long"});
+    h = +new Intl.DateTimeFormat("en-GB", {timeZone:TIMEZONE, hour:"numeric", hourCycle:"h23"}).format(now);
   }catch(e){
-    time = now.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}); h = now.getHours(); mi = now.getMinutes();
+    time = now.toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+    date = now.toLocaleDateString([], {weekday:"long", day:"numeric", month:"long"}); h = now.getHours();
   }
-  const inRange = x => x.from < x.to ? (h >= x.from && h < x.to) : (h >= x.from || h < x.to);
-  const sh = SHOWS.find(inRange) || SHOWS[0], g = GREETINGS.find(inRange) || GREETINGS[0];
-  $("ctime").textContent = time; $("cdate").textContent = TIMEZONE_LABEL; $("greet").textContent = g.text;
-  st.show = sh.name; paintSky(h + mi / 60); render();
+  const sh = SHOWS.find(x => x.from < x.to ? (h >= x.from && h < x.to) : (h >= x.from || h < x.to)) || SHOWS[0];
+  $("ctime").textContent = time; $("cdate").textContent = TIMEZONE_LABEL;
+  $("chello").textContent = sh.hello; $("cshow").textContent = sh.name; curShow = sh;
 }
 tick(); setInterval(tick, 15000);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) tick(); });
 
-/* Dancing figures: they dance only while the radio is playing */
-(function(){
-  const fig = '<svg class="dn" viewBox="0 0 60 100"><g class="bd"><g class="lgl"><line x1="30" y1="58" x2="22" y2="92"/></g><g class="lgr"><line x1="30" y1="58" x2="38" y2="92"/></g><line x1="30" y1="26" x2="30" y2="58"/><g class="arl"><line x1="30" y1="30" x2="15" y2="54"/></g><g class="arr"><line x1="30" y1="30" x2="45" y2="54"/></g><circle cx="30" cy="14" r="9" fill="currentColor"/></g></svg>';
-  $("dancers").innerHTML = fig + fig + fig;
-})();
-
-/* Render current state. Only the show name is displayed; song titles are never shown. */
+/* Render current state. Song titles and listener counts are deliberately not shown. */
 function render(){
   const on = st.playing;
   document.body.classList.toggle("live", on);
   $("ico").innerHTML = on ? PAUSE : PLAY;
   $("play").setAttribute("aria-label", on ? "Pause Ray FM" : "Play Ray FM");
-  $("title").textContent = st.online ? (st.show || "Ray FM") : "Off air right now";
-  $("artist").textContent = st.online ? TAGLINE : "Please check back soon";
+  if(!st.online){ $("label").textContent="Off air"; $("title").textContent="Ray FM is off air right now"; $("artist").textContent="Please check back soon"; $("art").src=DEFAULT_ART; return; }
+  $("label").textContent = on ? "You're tuned in" : "On air now";
+  $("title").textContent = ROTATING_LINES[lineIdx % ROTATING_LINES.length];
+  $("artist").textContent = curShow.name;
+  $("art").src = DEFAULT_ART;
 }
-const artOf = s => (s && s.art && !/generic_song/.test(s.art)) ? s.art : DEFAULT_ART;
+$("art").onerror = () => { if(!$("art").src.endsWith(DEFAULT_ART)) $("art").src = DEFAULT_ART; };
 
-/* Poll station status (online or off air). Song, history and listener data are not read. */
-async function refresh(){
-  try{
-    const d = await (await fetch(API, {cache:"no-store"})).json();
-    st.online = d.is_online !== false;
-    const ms = (d.station && d.station.mounts) || [];
-    const m = ms.find(x => x.is_default) || ms[0];
-    $("data").textContent = (m && m.bitrate) ? "Uses about " + Math.round(m.bitrate*0.45) + " MB of data per hour." : "";
-  }catch(e){ st.online = false; }
-  if("mediaSession" in navigator)
-    navigator.mediaSession.metadata = new MediaMetadata({title: st.show || "Ray FM", artist:"Ray FM", album:"Ray FM", artwork:[{src:new URL(DEFAULT_ART, location.href).href}]});
-  render();
+/* No station API is used: the app never asks the server what is playing. */
+$("data").textContent = BITRATE_KBPS ? "Uses about " + Math.round(BITRATE_KBPS*0.45) + " MB of data per hour." : "";
+setInterval(() => { lineIdx++; render(); }, 25000);
+
+/* Playback. The stream always starts inside the tap (muted while the welcome jingle plays),
+   because iPhone blocks audio that starts outside a tap. One audio element is reused. */
+function setMeta(){
+  if(!("mediaSession" in navigator)) return;
+  navigator.mediaSession.metadata = new MediaMetadata({title:"Ray FM", artist:curShow.name, album:TAGLINE,
+    artwork:[{src:new URL("icon-512.png", location.href).href, sizes:"512x512", type:"image/png"}]});
 }
-refresh(); setInterval(refresh, 15000);
-document.addEventListener("visibilitychange", () => { if(!document.hidden) refresh(); });
-
-/* Playback with auto-reconnect */
-function build(welcome){
-  if(audio){ audio.onerror = audio.onended = null; audio.pause(); audio.src = ""; }
-  phase = welcome ? "welcome" : "stream";
-  const a = audio = new Audio(welcome ? WELCOME_SOUND : STREAM + "?t=" + Date.now()); a.volume = $("vol").value;
-  const fail = () => { if(a === audio){ stop(); $("status").textContent = "Tap the speaker again to start."; } };
-  const toStream = () => { phase = "stream"; a.src = STREAM + "?t=" + Date.now(); a.play().catch(fail); };
-  a.onplaying = () => { retries = 0; $("status").textContent = ""; st.playing = true; render(); };
-  a.onwaiting = () => { if(phase === "stream") $("status").textContent = "Buffering…"; };
-  a.onerror = a.onended = () => { if(a !== audio) return; phase === "welcome" ? toStream() : reconnect(); };
-  a.play().catch(fail);
+function ensureAudio(){
+  if(audio) return audio;
+  const a = audio = new Audio();
+  a.setAttribute("playsinline", ""); a.preload = "none";
+  a.onplaying = () => { retries = 0; $("status").textContent = ""; st.playing = true; setMeta(); render(); };
+  a.onwaiting = () => { if(wantPlay) $("status").textContent = "Buffering…"; };
+  a.onerror = a.onended = () => { if(wantPlay) reconnect(); };
+  return a;
+}
+function connect(muted){
+  const a = ensureAudio();
+  a.muted = !!muted; a.volume = +$("vol").value;
+  a.src = STREAM + "?t=" + Date.now();
+  const p = a.play();
+  if(p && p.catch) p.catch(err => {
+    if(!wantPlay) return;
+    if(err && err.name === "NotAllowedError"){ stop(); $("status").textContent = "Tap the speaker again to start."; }
+    else reconnect();
+  });
 }
 function reconnect(){
   if(!wantPlay) return;
-  if(retries++ < 6){ $("status").textContent = "Reconnecting…"; clearTimeout(rt); rt = setTimeout(() => { if(wantPlay) build(); }, 3000); }
-  else { stop(); $("status").textContent = "Can't reach Ray FM. Check your connection, then tap the speaker."; }
+  if(retries++ < 6){ $("status").textContent = "Reconnecting…"; clearTimeout(rt); rt = setTimeout(() => { if(wantPlay) connect(false); }, 3000); }
+  else { st.online = false; stop(); $("status").textContent = "Can't reach Ray FM. Check your connection, then tap the speaker."; }
+}
+function endJingle(){ if(jingle){ jingle.onended = jingle.onerror = null; jingle.pause(); jingle = null; } }
+function playJingle(){
+  endJingle();
+  const j = jingle = new Audio(WELCOME_SOUND); j.setAttribute("playsinline", "");
+  const done = () => { if(j !== jingle) return; jingle = null; if(audio) audio.muted = false; };
+  j.onended = j.onerror = done; setTimeout(done, 20000);
+  const p = j.play(); if(p && p.catch) p.catch(done);
 }
 const welcomeOn = () => $("wel").checked;
-function speak(){ try{ if(!("speechSynthesis" in window)) return; speechSynthesis.cancel();
+function speak(){ if(isiOS) return; try{ if(!("speechSynthesis" in window)) return; speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance("Welcome to Ray FM"); u.rate = .95; u.pitch = 1.05; speechSynthesis.speak(u); }catch(e){} }
-function start(){ wantPlay = true; retries = 0; $("status").textContent = "Tuning in…";
+function start(){
+  wantPlay = true; retries = 0; st.online = true; $("status").textContent = "Tuning in…";
   const w = welcomeOn() && !welcomed; welcomed = true;
   if(w && WELCOME_VOICE) speak();
-  build(w); }
-function stop(){ try{ speechSynthesis.cancel(); }catch(e){} wantPlay = false; clearTimeout(rt); if(audio){ audio.onerror = audio.onended = null; audio.pause(); audio.src = ""; audio = null; }
-  st.playing = false; $("status").textContent = ""; render(); }
+  connect(w);
+  if(w) playJingle();
+}
+function stop(){
+  try{ speechSynthesis.cancel(); }catch(e){}
+  wantPlay = false; clearTimeout(rt); endJingle();
+  if(audio){ audio.pause(); audio.removeAttribute("src"); audio.load(); }
+  st.playing = false; $("status").textContent = ""; render();
+}
 $("play").onclick = () => wantPlay ? stop() : start();
-$("vol").oninput = e => { if(audio) audio.volume = e.target.value; };
+$("vol").oninput = e => { if(audio) audio.volume = +e.target.value; };
+if(isiOS) $("volcard").classList.add("hide");   // iPhone ignores app volume; use the phone's buttons
 if("mediaSession" in navigator){
   navigator.mediaSession.setActionHandler("play", () => { if(!wantPlay) start(); });
   navigator.mediaSession.setActionHandler("pause", stop);
 }
+render();
 
 /* Sleep timer */
 $("sleep").onchange = e => {
@@ -366,83 +312,18 @@ $("share").onclick = async () => {
   else window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank");
 };
 
-/* Song requests (uses AzuraCast's built-in request feature) */
-const REQ_API = BASE + "/api/station/" + STATION + "/requests?per_page=1000&rowCount=1000";
-let songs = null, loadingSongs = false;
-function toast(m){ const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 4000); }
-async function loadSongs(){
-  loadingSongs = true;
-  try{ const r = await fetch(REQ_API, {cache:"no-store"}); if(!r.ok) throw 0; const d = await r.json();
-    songs = (Array.isArray(d) ? d : (d.rows || [])).filter(x => x && x.song && x.request_url);
-  }catch(e){ songs = false; }
-  loadingSongs = false; drawSongs();
-}
-function drawSongs(){
-  const box = $("songs"); box.innerHTML = "";
-  const msg = t => { const p = document.createElement("p"); p.style.padding = "10px 0"; p.textContent = t; box.appendChild(p); };
-  if(songs === false) return msg("Song requests aren't available right now. Please try again later, or ask us on WhatsApp.");
-  if(!songs) return msg("Loading songs…");
-  if(!songs.length) return msg("No songs can be requested yet.");
-  const q = $("q").value.trim().toLowerCase();
-  const list = songs.filter(x => !q || ((x.song.title||"") + " " + (x.song.artist||"")).toLowerCase().includes(q)).slice(0, 50);
-  if(!list.length) return msg("No match. Ask us on WhatsApp and we'll try to add it.");
-  list.forEach(x => {
-    const r = document.createElement("div"); r.className = "row";
-    const im = document.createElement("img"); im.className = "art"; im.alt = ""; im.loading = "lazy"; im.width = 44; im.height = 44;
-    im.onerror = () => { im.onerror = null; im.src = DEFAULT_ART; }; im.src = artOf(x.song);
-    const t = document.createElement("div"), b = document.createElement("b"), sp = document.createElement("span");
-    b.textContent = x.song.title || "Unknown"; sp.textContent = x.song.artist || ""; t.append(b, sp);
-    const btn = document.createElement("button"); btn.className = "rbtn"; btn.textContent = "Request";
-    btn.onclick = () => doRequest(x, btn);
-    r.append(im, t, btn); box.appendChild(r);
-  });
-}
-async function doRequest(x, btn){
-  btn.disabled = true;
-  try{
-    const r = await fetch(x.request_url, {method:"POST"}); let d = {}; try{ d = await r.json(); }catch(e){}
-    const ok = r.ok && d.success !== false;
-    toast(d.message || (ok ? "Request sent! We'll play it soon." : "Couldn't send the request. Please try again later."));
-    if(ok) btn.textContent = "Requested"; else btn.disabled = false;
-  }catch(e){ toast("No connection. Please try again."); btn.disabled = false; }
-}
-$("q").oninput = drawSongs;
-if(!SHOW_SONG_LIST){ $("rcard1").classList.add("hide"); $("rcard2").classList.add("hide"); }
-
-/* Free-text requests sent from inside the app (emailed to the station via web3forms.com) */
-if(REQUEST_KEY) $("rbox").classList.remove("hide");
-$("rsend").onclick = async () => {
-  const t = $("rt").value.trim(), a = $("ra").value.trim(), n = $("rn").value.trim(), m = $("rm").value.trim();
-  if(!t){ toast("Please type the song title."); return; }
-  if($("rh").value){ toast("Request sent! Thank you."); return; }
-  let last = 0; try{ last = +localStorage.getItem("rayfm_lastreq") || 0; }catch(e){}
-  if(Date.now() - last < 60000){ toast("Please wait a minute before sending another request."); return; }
-  const btn = $("rsend"); btn.disabled = true; btn.textContent = "Sending…";
-  try{
-    const r = await fetch("https://api.web3forms.com/submit", {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body: JSON.stringify({access_key:REQUEST_KEY, subject:"Ray FM song request: " + t, from_name:"Ray FM App", name:n || "Listener",
-        message:"Song: " + t + "\nArtist: " + (a || "-") + "\nFrom: " + (n || "-") + "\nMessage: " + (m || "-")})});
-    const d = await r.json();
-    if(d.success){ toast("Request sent! Thank you."); ["rt","ra","rn","rm"].forEach(i => $(i).value = ""); try{ localStorage.setItem("rayfm_lastreq", Date.now()); }catch(e){} }
-    else toast("Couldn't send. Please try again.");
-  }catch(e){ toast("No connection. Please try again."); }
-  btn.disabled = false; btn.textContent = "Send request";
-};
-
 /* Tabs */
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav button").forEach(x => x.setAttribute("aria-selected", x===b));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + b.dataset.v));
-  document.body.classList.toggle("t-listen", b.dataset.v === "listen");
   document.querySelector(".views").scrollTop = 0;
-  if(b.dataset.v === "request" && SHOW_SONG_LIST && !songs && !loadingSongs){ drawSongs(); loadSongs(); }
 });
 
 /* Install */
 let deferred;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; $("install").classList.remove("hide"); });
 $("install").onclick = async () => { if(!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $("install").classList.add("hide"); };
-const isiOS = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
 if(isiOS && !standalone) $("ios").classList.remove("hide");
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
 </script>
