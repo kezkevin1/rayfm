@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>rayfm</title>
 <meta name="theme-color" content="#3b1c5a" id="tc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="rayfm">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +28,7 @@ body{height:100svh;display:flex;flex-direction:column;overflow:hidden;position:r
 .stars{position:absolute;inset:0;opacity:var(--so,0);pointer-events:none}
 .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite alternate}
 @keyframes tw{from{opacity:.2}to{opacity:1}}
-main{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.4rem,1.6svh,1rem);padding:.5rem 1rem}
+main{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.4rem,1.6svh,1rem);padding:3.4rem 1rem .5rem}
 .greet{margin:0;transition:opacity .5s;font-size:clamp(1.1rem,4.6vw,1.7rem)}
 h1{margin:0;font:900 min(21vw,14svh,9rem)/1 Rubik,"Arial Black",system-ui,sans-serif;letter-spacing:-.05em}
 .pill{display:inline-flex;align-items:center;gap:.7rem;border:3px solid var(--ink);border-radius:999px;
@@ -54,10 +59,12 @@ h1{margin:0;font:900 min(21vw,14svh,9rem)/1 Rubik,"Arial Black",system-ui,sans-s
 .wave:nth-of-type(3){animation-delay:calc(var(--spd)*-2)}
 @keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(7);opacity:0}}
 .beacon{fill:#ff4d5a;transform-box:fill-box;transform-origin:center;animation:pulse 1.2s ease-in-out infinite}
-.boda{animation:ride 28s linear infinite}
+.boda{cursor:pointer;animation:ride 28s linear infinite}
+.boda.fast{animation-duration:9s}
 .boda *{stroke:var(--ink)}
 .boda .h{fill:var(--ink)}
 .boda .hl{stroke:none;fill:var(--lit)}
+.boda .hit{stroke:none;fill:transparent}
 @keyframes ride{from{transform:translateX(-60px)}to{transform:translateX(860px)}}
 .show{margin:0;display:grid;gap:.15rem;font-size:clamp(.9rem,3.4vw,1.1rem)}
 .show b{font-size:clamp(1rem,3.8vw,1.25rem)}
@@ -76,6 +83,16 @@ h1{text-shadow:0 .04em .08em color-mix(in srgb,var(--ink) 22%,transparent)}
   26%{transform:scale(1.04);box-shadow:0 0 0 calc(var(--halo)*1.5) color-mix(in srgb,var(--ink) 16%,transparent)}}
 @keyframes cone{0%,18%,40%,100%{transform:scale(1)}7%{transform:scale(1.12)}26%{transform:scale(1.07)}}
 @keyframes capb{0%,18%,40%,100%{transform:scale(1)}7%{transform:scale(.88)}26%{transform:scale(.93)}}
+.tools{position:absolute;top:calc(env(safe-area-inset-top) + .7rem);left:.8rem;right:.8rem;display:flex;justify-content:space-between;z-index:3;pointer-events:none}
+.ib{pointer-events:auto;position:relative;width:44px;height:44px;padding:0;border-radius:50%;border:2px solid var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib small{position:absolute;bottom:-1.1rem;font-size:.7rem;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22svh);transform:translateX(-50%);background:var(--ink);color:var(--btni);padding:.5rem 1rem;border-radius:999px;font-size:.95rem;opacity:0;transition:opacity .3s;pointer-events:none;z-index:5}
+.xmas .lights rect:nth-child(3n+1){fill:#ff4d5a}.xmas .lights rect:nth-child(3n+2){fill:#5fe38a}
+.flag .lights rect:nth-child(3n+1){fill:#fcdc04}.flag .lights rect:nth-child(3n+2){fill:#d90000}.flag .lights rect:nth-child(3n){fill:#fff}
+.xmas .lights rect,.flag .lights rect{animation:tw 1.4s ease-in-out infinite alternate}
+.xmas .lights rect:nth-child(2n),.flag .lights rect:nth-child(2n){animation-delay:-.7s}
+.star{display:none;fill:#ffd479;animation:tw 1.2s ease-in-out infinite alternate}.xmas .star{display:block}
 [data-state=live] .sub{display:none}
 @media (max-height:700px){.sub,.show span{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -84,6 +101,11 @@ h1{text-shadow:0 .04em .08em color-mix(in srgb,var(--ink) 22%,transparent)}
 <body data-theme="evening" data-state="idle">
 <div class="orb"></div>
 <div class="stars" id="stars"></div>
+<div class="tools">
+  <button class="ib" id="sleep" aria-label="Sleep timer"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><small id="sbadge"></small></button>
+  <button class="ib" id="share" aria-label="Share rayfm"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button>
+</div>
+<div class="toast" id="toast" role="status"></div>
 <main>
   <p class="greet" id="greet">Hello, world</p>
   <h1>rayfm</h1>
@@ -111,8 +133,9 @@ h1{text-shadow:0 .04em .08em color-mix(in srgb,var(--ink) 22%,transparent)}
   <g class="mast"><path d="M322 188L330 56L338 188M326 150H334M324 120H336M327 90H333"/></g>
   <g><circle class="wave" cx="330" cy="52" r="6"/><circle class="wave" cx="330" cy="52" r="6"/><circle class="wave" cx="330" cy="52" r="6"/></g>
   <circle class="beacon" cx="330" cy="52" r="3"/>
+  <polygon class="star" points="330,31 332.1,37.1 338.6,37.2 333.4,41.1 335.3,47.3 330,43.6 324.7,47.3 326.6,41.1 321.4,37.2 327.9,37.1"/>
   <g class="boda"><g transform="translate(0,188)" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="0" cy="-6" r="6"/><circle cx="24" cy="-6" r="6"/>
+    <rect class="hit" x="-8" y="-46" width="52" height="52"/><circle cx="0" cy="-6" r="6"/><circle cx="24" cy="-6" r="6"/>
     <path d="M0-6L10-16H20L24-6M10-16L6-22H0M12-17L10-30"/>
     <circle class="h" cx="10" cy="-34" r="4"/><circle class="hl" cx="30" cy="-15" r="2.5"/>
   </g></g>
@@ -132,8 +155,11 @@ const GREET = {
   evening:['Good evening, world','Habari za jioni, dunia','Bonsoir, le monde','Buenas tardes, mundo'],
   night:['Late night, world','Usiku mwema, dunia','Bonne nuit, le monde','Buenas noches, mundo']
 };
-let period = 'evening', gi = 0;
-const showGreet = () => { $('greet').textContent = GREET[period][gi % 4]; };
+let period = 'evening', gi = 0, curShow = 'rayfm';
+// Greet the visitor's own city when the browser tells us its time zone (nothing is sent anywhere).
+const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+const city = /^(Africa|America|Asia|Europe|Australia|Pacific|Atlantic|Indian|Antarctica)\//.test(tz) ? tz.split('/').pop().replace(/_/g,' ') : '';
+const showGreet = () => { let t = GREET[period][gi % 4]; if (city) t = t.replace(/(world|dunia|le monde|mundo)$/, city); $('greet').textContent = t; };
 setInterval(() => { const g = $('greet'); g.style.opacity = 0;
   setTimeout(() => { gi++; showGreet(); g.style.opacity = 1; }, 500); }, 6000);
 const periodOf = h => h>=5&&h<12 ? 'morning' : h>=12&&h<17 ? 'afternoon' : h>=17&&h<21 ? 'evening' : 'night';
@@ -192,19 +218,21 @@ const clock12 = a => { const [x,y] = a.split(':'); return `${(+x+11)%12+1}:${y} 
 
 function tick(){
   const h = hourNow(), k = skyAt(h), o = orbAt(h);
+  const fest = {'#xmas':'xmas','#flag':'flag'}[location.hash] || festive();
+  document.body.classList.toggle('xmas', fest === 'xmas'); document.body.classList.toggle('flag', fest === 'flag');
   const bright = (0.299*rgb(k.s2)[0] + 0.587*rgb(k.s2)[1] + 0.114*rgb(k.s2)[2]) / 255 > .5;
   const ink = bright ? k.sil : '#fff7e8';
-  Object.entries({'--s1':k.s1,'--s2':k.s2,'--s3':k.s3,'--sil':k.sil,'--sun':k.sun,'--wo':k.wo,'--so':k.so,
+  Object.entries({'--s1':k.s1,'--s2':k.s2,'--s3':k.s3,'--sil':k.sil,'--sun':k.sun,'--wo':fest ? Math.max(k.wo,.85) : k.wo,'--so':k.so,
     '--ink':ink,'--btn':ink,'--btni':bright ? '#fff4e0' : k.sil,'--sx':o.x+'%','--sy':o.y+'%'})
     .forEach(([n,v]) => document.body.style.setProperty(n,v));
-  period = periodOf(Math.floor(h)); showGreet();
+  period = periodOf(city && !location.hash ? new Date().getHours() : Math.floor(h)); showGreet();
   $('tc').content = k.s1;
   // On now / Up next
   let cur = SHOWS.length - 1;
   SHOWS.forEach((sh,n) => { if (mins(sh.at) <= h*60) cur = n; });
   if (mins(SHOWS[0].at) > h*60) cur = SHOWS.length - 1;
   const nx = SHOWS[(cur+1) % SHOWS.length];
-  $('now').textContent = 'On now \u00b7 ' + SHOWS[cur].name;
+  $('now').textContent = 'On now \u00b7 ' + SHOWS[cur].name; curShow = SHOWS[cur].name; updateMedia();
   $('next').textContent = 'Up next \u00b7 ' + nx.name;
 }
 tick(); setInterval(tick, 30000); addEventListener('hashchange', tick);
@@ -248,7 +276,7 @@ function set(s){
 let idx = 0, tried = 0, handled = false, timer;
 function start(){
   want = true; clearTimeout(retry); set('connecting');
-  idx = 0; tried = 0; load();
+  idx = 0; tried = 0; audio.volume = 1; load();
 }
 function load(){
   handled = false; clearTimeout(timer);
@@ -271,6 +299,71 @@ audio.addEventListener('playing', () => { if (!want) return; clearTimeout(timer)
 audio.addEventListener('waiting', () => want && document.body.dataset.state === 'live' && set('connecting'));
 ['error','ended'].forEach(e => audio.addEventListener(e, fail));
 $('btn').addEventListener('click', () => want ? stop() : start());
+
+// Festive skyline: Christmas lights (1 Dec to 6 Jan) and Independence Day colours (7 to 10 Oct).
+// Preview with #xmas or #flag on the address.
+function festive(){
+  const [d,m] = new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Kampala',day:'numeric',month:'numeric'}).format(new Date()).split('/').map(Number);
+  return (m === 12 || (m === 1 && d <= 6)) ? 'xmas' : (m === 10 && d >= 7 && d <= 10) ? 'flag' : '';
+}
+
+// Lock-screen and notification controls (shows the show name, never song titles)
+function updateMedia(){
+  if (!('mediaSession' in navigator)) return;
+  navigator.mediaSession.metadata = new MediaMetadata({title: curShow, artist: 'rayfm', album: 'Live from Kampala',
+    artwork: [{src:'icon-512.png', sizes:'512x512', type:'image/png'}]});
+}
+if ('mediaSession' in navigator){
+  navigator.mediaSession.setActionHandler('play', start);
+  navigator.mediaSession.setActionHandler('pause', stop);
+}
+updateMedia();
+
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.style.opacity = 1;
+  clearTimeout(t.h); t.h = setTimeout(() => t.style.opacity = 0, 2200);
+}
+
+// Share button
+$('share').addEventListener('click', async () => {
+  const data = {title:'rayfm', text:'Tune in to rayfm, live from Kampala', url:location.href.split('#')[0]};
+  try {
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(data.url); toast('Link copied'); }
+  } catch (e) {}
+});
+
+// Sleep timer: tap the moon to cycle off, 30 minutes, 60 minutes. The sound fades out at the end.
+let sleepAt = 0, sleepStep = 0;
+$('sleep').addEventListener('click', () => {
+  sleepStep = (sleepStep + 1) % 3;
+  const mins = [0,30,60][sleepStep];
+  sleepAt = mins ? Date.now() + mins*60000 : 0; audio.volume = 1;
+  $('sbadge').textContent = mins ? mins + 'm' : '';
+  toast(mins ? 'Sleep timer: ' + mins + ' minutes' : 'Sleep timer off');
+});
+setInterval(() => {
+  if (!sleepAt) return;
+  const left = sleepAt - Date.now();
+  if (left <= 0){ sleepAt = 0; sleepStep = 0; $('sbadge').textContent = ''; stop(); audio.volume = 1; toast('Goodnight from rayfm'); return; }
+  if (left < 10000) audio.volume = Math.max(0, left/10000);
+  $('sbadge').textContent = Math.ceil(left/60000) + 'm';
+}, 1000);
+
+// Tap the boda boda to honk
+let ac;
+document.querySelector('.boda').addEventListener('click', () => {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    [0,.18].forEach((t,i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime + t;
+      o.type = 'square'; o.frequency.value = i ? 520 : 420;
+      g.gain.setValueAtTime(.0001,n); g.gain.exponentialRampToValueAtTime(.12,n+.02); g.gain.exponentialRampToValueAtTime(.0001,n+.15);
+      o.connect(g).connect(ac.destination); o.start(n); o.stop(n+.16);
+    });
+  } catch (e) {}
+  const b = document.querySelector('.boda'); b.classList.add('fast'); setTimeout(() => b.classList.remove('fast'), 4000);
+});
 </script>
 </body>
 </html>
