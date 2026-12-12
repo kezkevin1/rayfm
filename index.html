@@ -31,11 +31,14 @@ h1{margin:0;font:900 min(21vw,14svh,9rem)/1 Rubik,"Arial Black",system-ui,sans-s
 .dot{width:.8em;height:.8em;border-radius:50%;background:var(--ink);opacity:.55}
 [data-state=live] .dot{display:none}
 @keyframes pulse{50%{transform:scale(1.35)}}
-.play{width:min(26vw,15svh,140px);aspect-ratio:1;border:0;border-radius:50%;background:var(--btn);cursor:pointer;
+.play{--halo:min(5vw,2.6svh,24px);width:min(26vw,15svh,140px);aspect-ratio:1;border:0;border-radius:50%;background:var(--btn);cursor:pointer;
   display:grid;place-items:center;margin:.4rem 0;
-  box-shadow:0 0 0 min(5vw,2.6svh,24px) color-mix(in srgb,var(--ink) 22%,transparent)}
+  box-shadow:0 0 0 var(--halo) color-mix(in srgb,var(--ink) 22%,transparent)}
 .play:focus-visible{outline:4px solid var(--ink);outline-offset:30px}
-.play svg{width:42%;fill:var(--btni)}
+.play svg{width:54%;fill:var(--btn)}
+.woof,.cap{grid-area:1/1;border-radius:50%;aspect-ratio:1}
+.woof{width:86%;background:repeating-radial-gradient(circle,transparent 0 7%,color-mix(in srgb,var(--btni) 38%,transparent) 7% 9%)}
+.cap{width:46%;background:var(--btni);display:grid;place-items:center}
 .play .pa,[data-state=connecting] .play .pl,[data-state=live] .play .pl{display:none}
 [data-state=connecting] .play .pa,[data-state=live] .play .pa{display:block}
 .sub{margin:0;font-size:clamp(1rem,4vw,1.4rem);opacity:.9}
@@ -65,8 +68,14 @@ h1{text-shadow:0 .04em .08em color-mix(in srgb,var(--ink) 22%,transparent)}
 .eq i{width:4px;height:100%;border-radius:2px;background:#ff4d5a;transform-origin:bottom;animation:eq .7s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.5s}.eq i:nth-child(4){animation-delay:-.15s}
 @keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-[data-state=live] .play{animation:breathe 2.4s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.05)}}
+[data-state=live] .play{animation:boom 1.2s ease-out infinite}
+[data-state=live] .woof{animation:cone 1.2s ease-out infinite}
+[data-state=live] .cap{animation:capb 1.2s ease-out infinite}
+@keyframes boom{0%,18%,40%,100%{transform:scale(1);box-shadow:0 0 0 var(--halo) color-mix(in srgb,var(--ink) 22%,transparent)}
+  7%{transform:scale(1.07);box-shadow:0 0 0 calc(var(--halo)*1.9) color-mix(in srgb,var(--ink) 12%,transparent)}
+  26%{transform:scale(1.04);box-shadow:0 0 0 calc(var(--halo)*1.5) color-mix(in srgb,var(--ink) 16%,transparent)}}
+@keyframes cone{0%,18%,40%,100%{transform:scale(1)}7%{transform:scale(1.12)}26%{transform:scale(1.07)}}
+@keyframes capb{0%,18%,40%,100%{transform:scale(1)}7%{transform:scale(.88)}26%{transform:scale(.93)}}
 [data-state=live] .sub{display:none}
 @media (max-height:700px){.sub,.show span{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -80,8 +89,11 @@ h1{text-shadow:0 .04em .08em color-mix(in srgb,var(--ink) 22%,transparent)}
   <h1>rayfm</h1>
   <div class="pill" role="status" aria-live="polite"><span class="dot"></span><span class="eq"><i></i><i></i><i></i><i></i></span><span id="label">Tap to listen</span></div>
   <button class="play" id="btn" aria-label="Play or pause rayfm">
-    <svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
-    <svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+    <span class="woof"></span>
+    <span class="cap">
+      <svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+      <svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+    </span>
   </button>
   <p class="sub" id="sub">Tune in. Feel good.</p>
   <p class="show"><b id="now"></b><span id="next"></span></p>
@@ -193,7 +205,7 @@ function tick(){
   if (mins(SHOWS[0].at) > h*60) cur = SHOWS.length - 1;
   const nx = SHOWS[(cur+1) % SHOWS.length];
   $('now').textContent = 'On now \u00b7 ' + SHOWS[cur].name;
-  $('next').textContent = new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Kampala',hour:'numeric',minute:'2-digit'}).format(new Date()) + ' in Kampala \u00b7 Next: ' + nx.name + ' at ' + clock12(nx.at);
+  $('next').textContent = 'Up next \u00b7 ' + nx.name;
 }
 tick(); setInterval(tick, 30000); addEventListener('hashchange', tick);
 
