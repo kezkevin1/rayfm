@@ -13,7 +13,7 @@
 body[data-state=live]{--spd:.55s}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{min-height:100svh;display:flex;flex-direction:column;overflow:hidden;position:relative;color:var(--ink);
+body{height:100svh;display:flex;flex-direction:column;overflow:hidden;position:relative;color:var(--ink);
   font-family:"Trebuchet MS",Verdana,system-ui,sans-serif;text-align:center;
   background:linear-gradient(var(--s1),var(--s2) 55%,var(--s3));
   padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -23,24 +23,24 @@ body{min-height:100svh;display:flex;flex-direction:column;overflow:hidden;positi
 .stars{position:absolute;inset:0;opacity:var(--so,0);pointer-events:none}
 .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite alternate}
 @keyframes tw{from{opacity:.2}to{opacity:1}}
-main{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:1rem}
-.greet{margin:0;font-size:clamp(1.1rem,4.6vw,1.7rem)}
-h1{margin:0;font:900 clamp(4.6rem,21vw,9rem)/1 Rubik,"Arial Black",system-ui,sans-serif;letter-spacing:-.05em}
+main{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.4rem,1.6svh,1rem);padding:.5rem 1rem}
+.greet{margin:0;transition:opacity .5s;font-size:clamp(1.1rem,4.6vw,1.7rem)}
+h1{margin:0;font:900 min(21vw,14svh,9rem)/1 Rubik,"Arial Black",system-ui,sans-serif;letter-spacing:-.05em}
 .pill{display:inline-flex;align-items:center;gap:.7rem;border:3px solid var(--ink);border-radius:999px;
-  padding:.55rem 1.6rem;font-weight:700;font-size:clamp(1.1rem,4.5vw,1.6rem)}
+  padding:.35rem 1.3rem;font-weight:700;font-size:clamp(.95rem,min(4.5vw,2.8svh),1.5rem)}
 .dot{width:.8em;height:.8em;border-radius:50%;background:var(--ink);opacity:.55}
-[data-state=live] .dot{background:#ff4d5a;opacity:1;animation:pulse 1.2s ease-in-out infinite}
+[data-state=live] .dot{display:none}
 @keyframes pulse{50%{transform:scale(1.35)}}
-.play{width:clamp(110px,26vw,140px);aspect-ratio:1;border:0;border-radius:50%;background:var(--btn);cursor:pointer;
-  display:grid;place-items:center;margin:.6rem 0;
-  box-shadow:0 0 0 clamp(14px,5vw,26px) color-mix(in srgb,var(--ink) 22%,transparent)}
+.play{width:min(26vw,15svh,140px);aspect-ratio:1;border:0;border-radius:50%;background:var(--btn);cursor:pointer;
+  display:grid;place-items:center;margin:.4rem 0;
+  box-shadow:0 0 0 min(5vw,2.6svh,24px) color-mix(in srgb,var(--ink) 22%,transparent)}
 .play:focus-visible{outline:4px solid var(--ink);outline-offset:30px}
 .play svg{width:42%;fill:var(--btni)}
 .play .pa,[data-state=connecting] .play .pl,[data-state=live] .play .pl{display:none}
 [data-state=connecting] .play .pa,[data-state=live] .play .pa{display:block}
 .sub{margin:0;font-size:clamp(1rem,4vw,1.4rem);opacity:.9}
 .time{margin:0;font-size:clamp(.9rem,3.4vw,1.15rem);opacity:.7}
-.city{width:100%;height:clamp(130px,26svh,230px);display:block;position:relative}
+.city{width:100%;height:clamp(90px,21svh,200px);display:block;position:relative}
 .city .sil{fill:var(--sil)}
 .far{fill:var(--sil);opacity:.22}
 .lights{fill:var(--lit);opacity:var(--wo);transition:opacity 2s}
@@ -56,9 +56,19 @@ h1{margin:0;font:900 clamp(4.6rem,21vw,9rem)/1 Rubik,"Arial Black",system-ui,san
 .boda .h{fill:var(--ink)}
 .boda .hl{stroke:none;fill:var(--lit)}
 @keyframes ride{from{transform:translateX(-60px)}to{transform:translateX(860px)}}
-.show{margin:.3rem 0 0;display:grid;gap:.15rem;font-size:clamp(.9rem,3.4vw,1.1rem)}
+.show{margin:0;display:grid;gap:.15rem;font-size:clamp(.9rem,3.4vw,1.1rem)}
 .show b{font-size:clamp(1rem,3.8vw,1.25rem)}
 .show span{opacity:.75}
+h1{text-shadow:0 .04em .08em color-mix(in srgb,var(--ink) 22%,transparent)}
+.eq{display:none;align-items:flex-end;gap:3px;height:1em}
+[data-state=live] .eq{display:inline-flex}
+.eq i{width:4px;height:100%;border-radius:2px;background:#ff4d5a;transform-origin:bottom;animation:eq .7s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.5s}.eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+[data-state=live] .play{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.05)}}
+[data-state=live] .sub{display:none}
+@media (max-height:700px){.sub,.show span{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -66,15 +76,14 @@ h1{margin:0;font:900 clamp(4.6rem,21vw,9rem)/1 Rubik,"Arial Black",system-ui,san
 <div class="orb"></div>
 <div class="stars" id="stars"></div>
 <main>
-  <p class="greet" id="greet">Good evening, Kampala</p>
+  <p class="greet" id="greet">Hello, world</p>
   <h1>rayfm</h1>
-  <div class="pill" role="status" aria-live="polite"><span class="dot"></span><span id="label">Tap to listen</span></div>
+  <div class="pill" role="status" aria-live="polite"><span class="dot"></span><span class="eq"><i></i><i></i><i></i><i></i></span><span id="label">Tap to listen</span></div>
   <button class="play" id="btn" aria-label="Play or pause rayfm">
     <svg class="pl" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
     <svg class="pa" viewBox="0 0 24 24"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
   </button>
-  <p class="sub" id="sub">Live from Kampala</p>
-  <p class="time" id="time"></p>
+  <p class="sub" id="sub">Tune in. Feel good.</p>
   <p class="show"><b id="now"></b><span id="next"></span></p>
 </main>
 <svg class="city" viewBox="0 0 800 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -105,7 +114,16 @@ const BASES = ['https://prince.tail2e7667.ts.net'];
 const PATH = '/listen/ray_fm/radio.mp3';
 
 const $ = id => document.getElementById(id);
-const GREET = {morning:'Good morning, Kampala', afternoon:'Good afternoon, Kampala', evening:'Good evening, Kampala', night:'Late night, Kampala'};
+const GREET = {
+  morning:['Good morning, world','Habari za asubuhi, dunia','Bonjour, le monde','Buenos d\u00edas, mundo'],
+  afternoon:['Good afternoon, world','Habari za mchana, dunia','Bonjour, le monde','Buenas tardes, mundo'],
+  evening:['Good evening, world','Habari za jioni, dunia','Bonsoir, le monde','Buenas tardes, mundo'],
+  night:['Late night, world','Usiku mwema, dunia','Bonne nuit, le monde','Buenas noches, mundo']
+};
+let period = 'evening', gi = 0;
+const showGreet = () => { $('greet').textContent = GREET[period][gi % 4]; };
+setInterval(() => { const g = $('greet'); g.style.opacity = 0;
+  setTimeout(() => { gi++; showGreet(); g.style.opacity = 1; }, 500); }, 6000);
 const periodOf = h => h>=5&&h<12 ? 'morning' : h>=12&&h<17 ? 'afternoon' : h>=17&&h<21 ? 'evening' : 'night';
 
 // Show schedule (Uganda time, 24-hour). Edit the names and start times, keep them in order.
@@ -167,16 +185,15 @@ function tick(){
   Object.entries({'--s1':k.s1,'--s2':k.s2,'--s3':k.s3,'--sil':k.sil,'--sun':k.sun,'--wo':k.wo,'--so':k.so,
     '--ink':ink,'--btn':ink,'--btni':bright ? '#fff4e0' : k.sil,'--sx':o.x+'%','--sy':o.y+'%'})
     .forEach(([n,v]) => document.body.style.setProperty(n,v));
-  $('greet').textContent = GREET[periodOf(Math.floor(h))];
+  period = periodOf(Math.floor(h)); showGreet();
   $('tc').content = k.s1;
-  $('time').textContent = new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Kampala',hour:'numeric',minute:'2-digit'}).format(new Date()) + ' \u00b7 Uganda time';
   // On now / Up next
   let cur = SHOWS.length - 1;
   SHOWS.forEach((sh,n) => { if (mins(sh.at) <= h*60) cur = n; });
   if (mins(SHOWS[0].at) > h*60) cur = SHOWS.length - 1;
   const nx = SHOWS[(cur+1) % SHOWS.length];
   $('now').textContent = 'On now \u00b7 ' + SHOWS[cur].name;
-  $('next').textContent = 'Up next \u00b7 ' + nx.name + ' at ' + clock12(nx.at);
+  $('next').textContent = new Intl.DateTimeFormat('en-US',{timeZone:'Africa/Kampala',hour:'numeric',minute:'2-digit'}).format(new Date()) + ' in Kampala \u00b7 Next: ' + nx.name + ' at ' + clock12(nx.at);
 }
 tick(); setInterval(tick, 30000); addEventListener('hashchange', tick);
 
@@ -204,7 +221,7 @@ $('bld').innerHTML = bx; $('win').innerHTML = wx;
 
 // Player: status comes from the stream itself, so no now-playing data is requested.
 const TXT = {
-  idle:['Tap to listen','Live from Kampala'],
+  idle:['Tap to listen','Tune in. Feel good.'],
   connecting:['Tuning in\u2026','Just a moment'],
   live:['On air','You\u2019re listening live'],
   off:['Off air right now','Please check back soon']
